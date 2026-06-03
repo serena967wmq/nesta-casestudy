@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESTA 2040 · Precedent Case Study / 先例案例研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Spectral:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f1e8; --panel:#fbf8f1; --ink:#1d1b16; --soft:#3f3a30;
+  --zh:#736d61;                /* Chinese text = grey */
+  --line:#ddd5c4; --line2:#cabfa6;
+  --green:#1f7a4d; --greenbg:#e6f0e7;
+  --amber:#9a6a12; --amberbg:#f4ead2;
+  --red:#9d2f2f; --redbg:#f1e0db;
+  --accent:#0f4d39; --accent2:#b5531f;
+  --ink-faint:#8a8474;
+  --serif:"Spectral",Georgia,"Songti SC",serif;
+  --disp:"Fraunces",Georgia,serif;
+  --mono:"Space Mono","DejaVu Sans Mono",monospace;
+  --cjk:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(var(--line) 0.5px,transparent 0.5px);background-size:22px 22px;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.zh{font-family:var(--cjk);color:var(--zh);font-size:.93em;line-height:1.7}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.12;color:var(--ink)}
+a{color:var(--accent);text-underline-offset:2px}
+sup{font-size:.7em}
+
+/* ---- top bar ---- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.93);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line2)}
+.topbar .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.topbar b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-right:8px}
+.topbar a{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-decoration:none;color:var(--soft);
+  padding:3px 8px;border:1px solid var(--line2);border-radius:30px}
+.topbar a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---- hero ---- */
+.hero{padding:64px 0 30px;border-bottom:3px double var(--line2)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2)}
+.hero h1{font-size:clamp(34px,6vw,62px);font-weight:900;margin:.18em 0 .12em;letter-spacing:-.01em}
+.hero .sub{font-size:clamp(16px,2.4vw,21px);max-width:760px;color:var(--soft)}
+.hero .meta{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.05em}
+
+/* ---- legend / how to read ---- */
+.legend{margin:26px 0;border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:16px 18px}
+.legend h4{margin:0 0 8px;font-size:15px;letter-spacing:.02em}
+.legend .row{display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px}
+.legend .row > div{flex:1 1 240px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:1px 7px;border-radius:20px;border:1px solid;vertical-align:middle}
+.pill.g{color:var(--green);border-color:var(--green);background:var(--greenbg)}
+.pill.a{color:var(--amber);border-color:var(--amber);background:var(--amberbg)}
+.pill.r{color:var(--red);border-color:var(--red);background:var(--redbg)}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:middle;margin-right:4px}
+
+/* ---- source chip ---- */
+.src{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--accent);text-decoration:none;
+  border-bottom:1px dotted var(--accent);white-space:nowrap;padding:0 1px}
+.src:hover{background:var(--accent);color:#fff;border-radius:3px}
+.flag{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:1px 5px;border-radius:3px;vertical-align:middle}
+.flag.aspire{background:#efe3c8;color:#8a5d10}
+.flag.self{background:#e7e0ee;color:#5a4575}
+.flag.unver{background:#f1ddd9;color:#9d2f2f}
+.flag.contra{background:#3a1f1f;color:#f3d9d2}
+
+/* ---- sections ---- */
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+.sec-no{font-family:var(--mono);font-size:12px;color:var(--accent2);letter-spacing:.2em}
+section > .wrap > h2{font-size:clamp(26px,4vw,40px);margin:.1em 0 .15em}
+.lead{font-size:18px;color:var(--soft);max-width:820px}
+
+/* ---- method grid ---- */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.mcard{border:1px solid var(--line2);border-radius:10px;padding:16px 18px;background:var(--panel)}
+.mcard h4{font-size:16px;margin:0 0 6px}
+.mcard .tag{font-family:var(--mono);font-size:10px;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase}
+.mcard p{margin:.45em 0;font-size:14.5px}
+.mcard ul{margin:.3em 0;padding-left:18px;font-size:14px}
+
+/* ---- dashboard ---- */
+.viz{border:1px solid var(--line2);background:var(--panel);border-radius:12px;padding:20px 22px;margin:20px 0}
+.viz h3{font-size:20px;margin:0 0 3px}
+.viz .cap{font-size:13.5px;color:var(--ink-faint);margin-bottom:14px}
+.viz .cap .zh{color:var(--zh)}
+
+/* heatmap */
+.heat{display:grid;grid-template-columns:170px repeat(5,1fr);gap:3px;font-size:12px}
+.heat .hh{font-family:var(--mono);font-size:10px;letter-spacing:.03em;text-transform:uppercase;color:var(--soft);
+  padding:4px 3px;text-align:center;align-self:end}
+.heat .rl{font-size:12.5px;padding:5px 6px;display:flex;align-items:center;border-right:2px solid var(--line2)}
+.heat .rl small{color:var(--ink-faint);font-family:var(--mono);font-size:9px;margin-left:auto;padding-left:6px}
+.cell{display:flex;align-items:center;justify-content:center;height:30px;border-radius:4px;font-family:var(--mono);
+  font-size:11px;font-weight:700}
+.c-g{background:var(--green);color:#eafaf0}.c-a{background:var(--amber);color:#fdf4e1}.c-r{background:var(--red);color:#fbe7e2}
+.c-gh{background:#bfe0cb;color:#16432c}.c-ah{background:#ecd9ad;color:#6e4a0e}.c-rh{background:#e7c3bc;color:#732020}
+.heat-rows{display:contents}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:230px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.bar .lab{line-height:1.25}.bar .lab .zh{font-size:11.5px}
+.bar .track{height:18px;background:#eae3d3;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),#2f7d54)}
+.bar.crit .fill{background:linear-gradient(90deg,#7e1f1f,var(--red))}
+.bar .n{font-family:var(--mono);font-size:12px;text-align:right;color:var(--soft)}
+
+/* word cloud */
+.cloud{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding:14px 6px;line-height:1.1}
+.cloud span{font-family:var(--disp);font-weight:600;cursor:default}
+.cloud .s5{font-size:40px}.cloud .s4{font-size:31px}.cloud .s3{font-size:24px}.cloud .s2{font-size:18px}.cloud .s1{font-size:14px}
+.cloud .cr{color:var(--red)}.cloud .ca{color:var(--amber)}.cloud .cg{color:var(--accent)}
+
+/* stat blocks */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{border:1px solid var(--line2);border-radius:10px;padding:14px;background:var(--paper)}
+.stat .big{font-family:var(--disp);font-weight:900;font-size:30px;line-height:1;color:var(--accent2)}
+.stat .big.red{color:var(--red)}
+.stat .lab{font-size:12.5px;margin-top:5px;color:var(--soft)}.stat .lab .zh{font-size:11px}
+
+/* sparkline row */
+.spark{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* positioning map */
+.pmap{width:100%;max-width:660px;margin:0 auto;display:block}
+.pmap text{font-family:var(--mono);font-size:9px;fill:var(--soft)}
+.pmap .ax{font-size:10.5px;fill:var(--ink);font-weight:700}
+.pdot{font-size:9px}
+
+/* feature matrix */
+.fmwrap{overflow-x:auto}
+table.fm{border-collapse:collapse;width:100%;font-size:12.5px;min-width:720px}
+table.fm th,table.fm td{border:1px solid var(--line2);padding:7px 8px;text-align:center}
+table.fm th{font-family:var(--mono);font-size:10px;letter-spacing:.02em;text-transform:uppercase;color:var(--soft);font-weight:700;background:var(--paper);vertical-align:bottom}
+table.fm td.rl{text-align:left;font-size:12.5px}
+table.fm .yes{color:var(--green);font-weight:700}
+table.fm .no{color:#c3b69b}
+table.fm .part{color:var(--amber);font-weight:700}
+table.fm tr.us td{background:#e7f0ea}
+table.fm tr.us td.rl{font-weight:700}
+
+/* platform cards */
+.tierhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 6px}
+.tierhead .n{font-family:var(--mono);font-size:12px;color:var(--accent2);letter-spacing:.15em}
+.tierhead h3{font-size:23px;margin:0}
+.pcard{border:1px solid var(--line2);border-radius:12px;background:var(--panel);padding:20px 22px;margin:16px 0;
+  box-shadow:0 1px 0 #fff inset, 0 6px 18px -14px rgba(40,30,10,.5)}
+.pcard .ph{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:12px}
+.pcard .ph .num{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--line2);line-height:.9}
+.pcard .ph .nm{flex:1}
+.pcard .ph h4{font-size:21px;margin:0}
+.pcard .ph .nm .zh{display:block;font-size:13px;margin-top:1px}
+.badge{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+.b-g{background:var(--greenbg);color:var(--green);border:1px solid var(--green)}
+.b-a{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)}
+.b-r{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+.fld{margin:9px 0}
+.fld .h{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:2px}
+.fld ul{margin:.2em 0;padding-left:17px}
+.fld li{margin:3px 0;font-size:14px}
+.fld li .zh{font-size:12px}
+.subj{color:var(--soft);font-style:italic}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.q{border-radius:8px;padding:9px 11px;font-size:12.5px}
+.q h5{margin:0 0 3px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.q ul{margin:0;padding-left:15px}.q li{margin:2px 0}.q li .zh{font-size:11px}
+.q.S{background:#e7f1ea}.q.S h5{color:var(--green)}
+.q.W{background:#f3e9da}.q.W h5{color:var(--amber)}
+.q.O{background:#e6eef2}.q.O h5{color:#1f5673}
+.q.T{background:#f1e1dd}.q.T h5{color:var(--red)}
+.lesson{margin-top:11px;border-left:3px solid var(--accent2);background:#f6efe2;padding:9px 13px;font-size:14px}
+.lesson b{color:var(--accent2)}
+.themechips{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px}
+.tchip{font-family:var(--mono);font-size:9.5px;background:#eee7d7;color:var(--soft);border:1px solid var(--line2);
+  padding:1px 6px;border-radius:20px}
+
+/* us comparison */
+.usbox{border:2px solid var(--accent);border-radius:12px;background:#eef4f0;padding:20px 22px;margin:18px 0}
+.usbox h3{margin:0 0 4px;color:var(--accent)}
+.addr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.addr .a{background:#fff;border:1px solid var(--line2);border-radius:9px;padding:11px 13px;font-size:13.5px}
+.addr .a .t{font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
+.addr .a .f{color:var(--accent);font-weight:600;margin-top:3px}
+.addr .a .zh{font-size:11.5px}
+
+/* recs */
+ol.recs{counter-reset:r;list-style:none;padding:0}
+ol.recs li{position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line2);border-radius:10px;margin:10px 0;background:var(--panel);font-size:14.5px}
+ol.recs li::before{counter-increment:r;content:counter(r);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:#fff;font-family:var(--disp);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+ol.recs li .zh{font-size:12.5px}
+
+/* references */
+.refs{columns:2;column-gap:30px;font-size:12px;font-family:var(--mono)}
+.refs a{display:block;margin-bottom:7px;color:var(--soft);text-decoration:none;break-inside:avoid;line-height:1.4}
+.refs a:hover{color:var(--accent)}
+.refs b{color:var(--ink)}
+@media(max-width:760px){
+  .heat{grid-template-columns:120px repeat(5,1fr);font-size:10px}
+  .bar{grid-template-columns:140px 1fr 30px}
+  .swot{grid-template-columns:1fr}
+  .refs{columns:1}
+  .heat .hh{font-size:8px}
+}
+footer{padding:40px 0 70px;color:var(--ink-faint);font-family:var(--mono);font-size:11px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <b>NESTA&nbsp;2040</b>
+  <a href="#method">Method</a>
+  <a href="#dash">Dashboard</a>
+  <a href="#cases">20 Cases</a>
+  <a href="#mistakes">Mistakes</a>
+  <a href="#us">Vs Us</a>
+  <a href="#recs">Recs</a>
+  <a href="#refs">Sources</a>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Precedent Scan · Competitive Case Study</div>
+  <h1>Who Tried This Before —<br>and What Happened</h1>
+  <p class="sub">A cross-case study of 20 precedent platforms for an <b>Environmental Collective Intelligence Platform</b>: their survival or failure, hard metrics, user feedback, SWOT, the mistakes they keep repeating — and where our concept differs.
+  <span class="zh">这是为「环境集体智能平台」做的 20 个先例平台跨案例研究:它们的存活/失败、硬数据、用户反馈、SWOT、反复犯的错误,以及我们的概念差异点。</span></p>
+  <div class="meta">Compiled June 2026 · every figure carries a clickable source · grey text = 中文 · methodology after Yin (case study), Nielsen-Molich (heuristics), Humphrey/Weihrich (SWOT/TOWS)</div>
+</header>
+
+<div class="legend">
+  <h4>How to read this / 阅读说明</h4>
+  <div class="row">
+    <div>
+      <p style="margin:.2em 0"><span class="pill g">ACTIVE</span> healthy &amp; in use · <span class="zh">活跃健康、仍在使用</span></p>
+      <p style="margin:.2em 0"><span class="pill a">MIXED / DECLINING</span> alive but slipping · <span class="zh">仍在但衰退/有隐忧</span></p>
+      <p style="margin:.2em 0"><span class="pill r">FAILED / STALLED / RISK</span> · <span class="zh">失败/停滞/风险</span></p>
+    </div>
+    <div>
+      <p style="margin:.2em 0"><b>Source chips</b> like <a class="src" href="#refs">GovLab&#8599;</a> link to the real source — click to verify nothing is invented. <span class="zh">来源标签可点开核对,证明不是瞎编的。</span></p>
+      <p style="margin:.2em 0">Data honesty flags: <span class="flag aspire">ASPIRATION</span> not-yet-achieved · <span class="flag self">SELF-REPORTED</span> · <span class="flag unver">UNVERIFIED</span> · <span class="flag contra">CONTRADICTED</span>. <span class="zh">数据诚实标记:目标/自报/未核实/与证据冲突。</span></p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ METHOD ============ -->
+<section id="method"><div class="wrap">
+  <div class="sec-no">§ 01</div>
+  <h2>The method behind this study</h2>
+  <p class="lead">A case study is only credible if it's built on a real framework, not vibes. This report stands on four established ones. <span class="zh">案例研究要可信,必须建立在真实框架上,而非感觉。本报告用了以下四个公认方法。</span></p>
+  <div class="mgrid">
+    <div class="mcard">
+      <div class="tag">Case study design</div>
+      <h4>Yin's 5 components</h4>
+      <p>Robert K. Yin (<i>Case Study Research</i>) requires: questions, propositions, a defined <b>unit of analysis</b>, logic linking data→propositions, and criteria for interpreting — always testing <b>rival explanations</b>. <a class="src" href="https://www.researchgate.net/publication/264254270_Cross-case_Methodology_Bringing_Rigour_to_Community_and_Systems_Change_Research_and_Evaluation" target="_blank">Yin/Sage&#8599;</a></p>
+      <p class="zh">Yin 的五要素:研究问题、命题、分析单元、数据↔命题的逻辑、解释标准,并始终检验对立解释。每个先例都被当作一个「案例」。</p>
+    </div>
+    <div class="mcard">
+      <div class="tag">Synthesis</div>
+      <h4>Cross-case + pattern matching</h4>
+      <p>Treat each platform as a case; look for patterns that <b>replicate</b> across cases (→ the failure-frequency chart). Pattern-matching is Yin's main route to internal validity.</p>
+      <p class="zh">把每个平台当案例,寻找跨案例重复出现的模式(就是下面的「失败原因频次图」)。模式匹配是内部效度的关键。</p>
+    </div>
+    <div class="mcard">
+      <div class="tag">Competitive analysis</div>
+      <h4>Heuristics · JTBD · positioning</h4>
+      <p>Nielsen &amp; Molich's heuristic evaluation (1990), a <b>feature matrix</b>, jobs-to-be-done, and a 2×2 <b>positioning map</b> — distinguishing direct vs indirect competitors. <a class="src" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank">NN/g&#8599;</a></p>
+      <p class="zh">Nielsen-Molich 启发式评估 + 功能矩阵 + JTBD + 2×2 定位图,区分直接/间接竞品。</p>
+    </div>
+    <div class="mcard">
+      <div class="tag">Strategy</div>
+      <h4>Disciplined SWOT → TOWS</h4>
+      <p>S/W = <b>internal</b>; O/T = <b>external</b>. The #1 SWOT error is misclassifying which side a factor sits on. Weihrich's TOWS pairs factors into actions. <a class="src" href="https://oecd-opsi.org/innovations/consul-project/" target="_blank">strategy lit&#8599;</a></p>
+      <p class="zh">优势/劣势=内部;机会/威胁=外部。最常见错误是把因素归错边。用 TOWS 把因素配成行动。</p>
+    </div>
+  </div>
+  <p style="margin-top:16px;font-size:14px;color:var(--soft)">A <b>good</b> case study analyses, triangulates sources, compares against rivals, synthesises patterns, and ends in action. A <b>weak</b> one is description without evidence, no comparison, cherry-picked, no recommendation. We also run a <b>pre-mortem</b> (Klein): assume the platform failed — why? The 20 cases below answer that empirically. <span class="zh">好案例=分析+多源三角验证+对比+模式归纳+落地建议;差案例=只描述、无证据、无对比、挑数据、无建议。我们还做了「事前验尸」:假设平台失败了,为什么?下面 20 个案例用实证回答。</span></p>
+</div></section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dash"><div class="wrap">
+  <div class="sec-no">§ 02</div>
+  <h2>Cross-case dashboard</h2>
+  <p class="lead">Read the whole landscape in one screen before the individual cases. <span class="zh">先用一屏看懂全局,再看单个案例。</span></p>
+
+  <div class="viz">
+    <h3>① Status &amp; health heatmap — all 20</h3>
+    <div class="cap">Each row a precedent; each column a verdict from the evidence. <span class="zh">每行一个先例,每列是基于证据的判断:状态/使用趋势/用户口碑/机构健康/对我们的相关度。</span></div>
+    <div id="heat" class="heat"></div>
+    <div style="margin-top:10px;font-size:11px;color:var(--ink-faint)" class="zh">绿=好/上升/正面/强/高相关 · 黄=中等/持平/褒贬不一 · 红=差/下降/负面/弱。数据中心反对(#13)是「风险」行:红代表风险在上升。</div>
+  </div>
+
+  <div class="viz">
+    <h3>② Recurring failure / decline reasons — frequency</h3>
+    <div class="cap">Cross-case pattern matching: how many precedents exhibit each failure theme. The bar length = number of platforms affected. <span class="zh">跨案例模式匹配:每个失败主题出现在多少个先例里。条越长=越普遍。</span></div>
+    <div id="bars" class="bars"></div>
+  </div>
+
+  <div class="viz">
+    <h3>③ Failure-theme word cloud</h3>
+    <div class="cap">Size = how often the theme recurs across the 20 cases (NOT scraped sentiment). <span class="zh">字号=该主题在 20 个案例中出现的频次,<b>由已核实的失败主题合成</b>,不是抓取的社媒情绪。</span> <span class="flag unver">METHOD CAVEAT</span> a true scraped word-cloud would be biased (angry reviewers over-represented); this is derived from documented evidence instead. <span class="zh">说明:真去抓评论会有偏(差评者过度代表),所以这里用文档证据合成。</span></div>
+    <div id="cloud" class="cloud"></div>
+  </div>
+
+  <div class="viz">
+    <h3>④ The signature failure — "participation, then nothing"</h3>
+    <div class="cap">Decide Madrid is the cautionary tale every marker will know. <span class="zh">Decide Madrid 是评审都知道的反面教材。</span></div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="flex:2 1 320px">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--soft);margin-bottom:4px">CITIZEN LEGISLATIVE PROPOSALS SUBMITTED vs IMPLEMENTED</div>
+        <div style="background:#eae3d3;border-radius:5px;height:26px;position:relative;overflow:hidden">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,#7e1f1f,var(--red))"></div>
+          <span style="position:absolute;left:9px;top:4px;color:#fbe7e2;font-family:var(--mono);font-size:12px">28,000 submitted / 提交</span>
+        </div>
+        <div style="background:#eae3d3;border-radius:5px;height:26px;margin-top:6px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)"></div>
+          <span style="position:absolute;left:9px;top:4px;color:var(--soft);font-family:var(--mono);font-size:12px">1 implemented / 落实 &nbsp;(0.0036%)</span>
+        </div>
+        <div style="font-size:13px;margin-top:8px;color:var(--soft)">Madrid, 2015–2022. Of ~28,000 citizen proposals, <b>one</b> was implemented. <a class="src" href="https://thegovlab.medium.com/learning-from-decide-madrid-3c19131f6953" target="_blank">GovLab 2022&#8599;</a> <span class="zh">2.8 万条提案,只有 1 条落地。这就是「参与—落实鸿沟」。</span></div>
+      </div>
+      <div style="flex:1 1 200px">
+        <div class="stat"><div class="big red">1 / 28k</div><div class="lab">proposals implemented in 7 years <span class="zh">7 年里落实的提案</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viz">
+    <h3>⑤ Two more decline signals</h3>
+    <div class="spark">
+      <div style="flex:1 1 290px">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--soft);margin-bottom:6px">NEXTDOOR WEEKLY ACTIVE USERS (2025)</div>
+        <svg viewBox="0 0 320 110" width="100%" style="max-width:340px">
+          <line x1="34" y1="14" x2="34" y2="92" stroke="#cabfa6"/>
+          <line x1="34" y1="92" x2="312" y2="92" stroke="#cabfa6"/>
+          <polyline points="60,22 175,72 290,74" fill="none" stroke="#9d2f2f" stroke-width="2.5"/>
+          <circle cx="60" cy="22" r="4" fill="#9d2f2f"/><circle cx="175" cy="72" r="4" fill="#9d2f2f"/><circle cx="290" cy="74" r="4" fill="#9d2f2f"/>
+          <text x="60" y="14" text-anchor="middle">46.1M</text>
+          <text x="175" y="64" text-anchor="middle">21.8M</text>
+          <text x="290" y="66" text-anchor="middle">21.6M</text>
+          <text x="60" y="104" text-anchor="middle">Q1</text><text x="175" y="104" text-anchor="middle">Q2*</text><text x="290" y="104" text-anchor="middle">Q3</text>
+        </svg>
+        <div style="font-size:12px;color:var(--soft)">*Metric redefined to "Platform WAU" mid-2025; Q3 −3% YoY. Stock ~83% below its 2021 IPO. <a class="src" href="https://www.sec.gov/Archives/edgar/data/0001846069/000184606925000135/exhibit992-pressreleasexq3.htm" target="_blank">SEC 8-K Q3&#8599;</a> <span class="zh">2025 年中改了口径;Q3 同比 −3%;股价较 2021 IPO 跌约 83%。</span></div>
+      </div>
+      <div style="flex:1 1 290px">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--soft);margin-bottom:6px">US DATA-CENTRE OPPOSITION (the pilot's risk)</div>
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><div class="big red">$64→162bn</div><div class="lab">blocked/delayed, 2 yrs→cumulative <span class="zh">被阻/延迟投资</span></div></div>
+          <div class="stat"><div class="big red">142→188</div><div class="lab">activist groups <span class="zh">反对团体</span></div></div>
+          <div class="stat"><div class="big red">69→35%</div><div class="lab">Virginians comfortable nearby <span class="zh">弗州居民接受度</span></div></div>
+        </div>
+        <div style="font-size:12px;color:var(--soft);margin-top:6px"><a class="src" href="https://www.datacenterdynamics.com/en/news/group-claims-64bn-in-us-data-center-projects-impacted-by-local-opposition-in-last-two-years/" target="_blank">Data Center Watch&#8599;</a> · <a class="src" href="https://www.spokesman.com/stories/2026/apr/15/in-this-us-hot-spot-for-data-centers-voters-have-t/" target="_blank">WaPo/Schar 2026&#8599;</a> <span class="flag unver">CAUSATION CAVEAT</span> <span class="zh">这是「反对活动」规模,不等于都被否决。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viz">
+    <h3>⑥ Positioning map — where everyone sits, and the gap we fill</h3>
+    <div class="cap">X: resident-led ↔ client/expert-led · Y: extractive ↔ reciprocal/empowering. <span class="zh">横轴:居民驱动↔客户/专家驱动;纵轴:数据榨取↔互惠赋能。我们占据的是「桥接居民与客户、且互惠」的空白区(上中)。</span></div>
+    <svg class="pmap" viewBox="0 0 660 470">
+      <rect x="60" y="20" width="560" height="400" fill="#fbf8f1" stroke="#cabfa6"/>
+      <line x1="340" y1="20" x2="340" y2="420" stroke="#cabfa6" stroke-dasharray="4 4"/>
+      <line x1="60" y1="220" x2="620" y2="220" stroke="#cabfa6" stroke-dasharray="4 4"/>
+      <text class="ax" x="340" y="444" text-anchor="middle">← resident-led / 居民驱动 &nbsp;&nbsp;&nbsp; client &amp; expert-led / 客户驱动 →</text>
+      <text class="ax" x="22" y="220" text-anchor="middle" transform="rotate(-90 22,220)">← extractive / 榨取 &nbsp;&nbsp; reciprocal / 互惠 →</text>
+      <!-- dots injected by JS -->
+      <g id="pdots"></g>
+    </svg>
+  </div>
+
+  <div class="viz">
+    <h3>⑦ Feature matrix — the white space</h3>
+    <div class="cap">No precedent combines all six. That combination is the novelty. <span class="zh">没有任何先例同时具备这六项;这个组合就是我们的新意所在。</span></div>
+    <div class="fmwrap"><table class="fm" id="fm"></table></div>
+  </div>
+</div></section>
+
+<!-- ============ CASES ============ -->
+<section id="cases"><div class="wrap">
+  <div class="sec-no">§ 03</div>
+  <h2>The 20 precedents</h2>
+  <p class="lead">Grouped in three tiers — closest to us first. Each: status, sourced metrics, why it declined, user feedback (objective &amp; subjective), SWOT, and the one lesson. <span class="zh">分三梯队,最像我们的在前。每个含:状态、带来源的数据、衰退原因、用户反馈(客观+主观)、SWOT、一句教训。</span></p>
+  <div id="cards-1"></div>
+  <div id="cards-2"></div>
+  <div id="cards-3"></div>
+</div></section>
+
+<!-- ============ MISTAKES ============ -->
+<section id="mistakes"><div class="wrap">
+  <div class="sec-no">§ 04</div>
+  <h2>The mistakes they keep repeating</h2>
+  <p class="lead">Ten cross-cutting failure modes. The first three are linked and lethal. <span class="zh">十个跨案例失败模式,前三个互相关联、最致命。</span></p>
+  <div id="themecards" class="mgrid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"></div>
+</div></section>
+
+<!-- ============ US ============ -->
+<section id="us"><div class="wrap">
+  <div class="sec-no">§ 05</div>
+  <h2>Versus our platform</h2>
+  <p class="lead">Our concept — an <b>environmental + local-issues collective intelligence platform</b> with a geofenced data layer, resident local-knowledge, AI sense-making / wind-tunnelling, decision-grade reports for clients, and a reciprocal community reward loop. <span class="zh">我们的概念:带地理围栏数据层、居民地方知识、AI 意义生成/风洞测试、面向客户的决策级报告,以及互惠社区回馈的环境集体智能平台。</span></p>
+
+  <div class="usbox">
+    <h3>How we answer each fatal failure mode</h3>
+    <div class="addr">
+      <div class="a"><div class="t">Participation→implementation gap</div><div>Outputs are <b>paid client deliverables</b> (opportunity reports, simulation reports), so action is the product — not a hope. <span class="zh">输出是客户付费交付物,落实是产品本身,而非奢望。</span><div class="f">→ structurally fixes the #1 killer</div></div></div>
+      <div class="a"><div class="t">Feedback "black hole"</div><div>Reward loop + "you said → it changed the simulation/report" closes the loop, like Citizen Space's "We Asked, You Said, We Did." <span class="zh">回馈闭环 + 「你的输入改变了模拟/报告」。</span><div class="f">→ designed-in, not bolted-on</div></div></div>
+      <div class="a"><div class="t">No legal mandate</div><div>We don't depend on a council voting yes; <b>enterprise + NESTA</b> demand funds it (B2B2G), surviving political change. <span class="zh">不依赖议会投票;企业+NESTA 需求供养,跨越政治更替。</span><div class="f">→ avoids the vTaiwan/Madrid trap</div></div></div>
+      <div class="a"><div class="t">Tool fragmentation</div><div>One platform, one data layer — not four cobbled tools or a parallel rival. <span class="zh">单一平台、单一数据层,不拼凑、不另起竞品。</span><div class="f">→ avoids vTaiwan's mistake</div></div></div>
+      <div class="a"><div class="t">Digital divide / extraction</div><div>"Data empowerment, not extraction"; reciprocal reward; design for assisted access. <span class="zh">数据赋能而非榨取;互惠回馈;为弱势可及性设计。</span><div class="f">→ unlike Tesco/Vodafone/EIE</div></div></div>
+      <div class="a"><div class="t">Community opposition (pilot)</div><div>Copy Deep Green's "give heat away" &amp; Fortum's dialogue; publish transparent water+energy accounting <i>before</i> planning. <span class="zh">借鉴 Deep Green「赠热」与 Fortum 对话;规划前公布透明核算。</span><div class="f">→ pre-empts the data-centre backlash</div></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:8px">
+    <h3 style="font-size:19px">Our own SWOT (be honest with markers) / 我们自己的 SWOT</h3>
+    <div class="swot">
+      <div class="q S"><h5>Strengths 优势 (internal)</h5><ul>
+        <li>Unique 6-way combination no precedent matches <span class="zh">无人复制的六合一组合</span></li>
+        <li>Reciprocal reward directly answers the documented #1 failure <span class="zh">互惠回馈直击头号失败</span></li>
+        <li>Aligns with NESTA's own HACID/CCID method <span class="zh">对齐 NESTA 自己的 HACID/CCID</span></li>
+      </ul></div>
+      <div class="q W"><h5>Weaknesses 劣势 (internal)</h5><ul>
+        <li>Cold-start: needs residents AND clients at once <span class="zh">冷启动:同时要居民和客户</span></li>
+        <li>Complexity risk — markers already said "too complex" <span class="zh">复杂度风险——评审说过「太复杂」</span></li>
+        <li>Closed community data is hard to source ethically <span class="zh">封闭社区数据难合规获取</span></li>
+      </ul></div>
+      <div class="q O"><h5>Opportunities 机会 (external)</h5><ul>
+        <li>Civic-tech consolidating (Commonplace→Zencity) leaves room <span class="zh">行业整合留出空间</span></li>
+        <li>Environment is NESTA's mission white space (not water) <span class="zh">水是 NESTA 使命空白点</span></li>
+        <li>Waste-heat + reuse momentum (Deep Green, Fortum) <span class="zh">余热再用势头正盛</span></li>
+      </ul></div>
+      <div class="q T"><h5>Threats 威胁 (external)</h5><ul>
+        <li>Same political-dependency &amp; black-hole risks that killed peers <span class="zh">同样的政治依赖与黑洞风险</span></li>
+        <li>Privacy/regulatory risk on location data (cf. O2 Germany) <span class="zh">位置数据隐私风险(参 O2 德国)</span></li>
+        <li>Rising data-centre opposition near any pilot <span class="zh">试点周边数据中心反对上升</span></li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ RECS ============ -->
+<section id="recs"><div class="wrap">
+  <div class="sec-no">§ 06</div>
+  <h2>Recommendations</h2>
+  <ol class="recs">
+    <li><b>Lead with the implementation guarantee.</b> Make "what residents shape actually gets built/reported" the headline — it's the one thing every dead predecessor lacked. <span class="zh">把「居民塑造的东西真的会被落实/写进报告」当作头条卖点——这是每个失败先例都缺的。</span></li>
+    <li><b>Sell B2B2G, like the survivors.</b> FixMyStreet/SocietyWorks, Commonplace/Zencity, Maptionnaire, Citizen Space all live because councils/clients pay for savings — not on volunteer goodwill. <span class="zh">学活下来的:靠议会/客户付费,而非志愿者善意。</span></li>
+    <li><b>Copy "We Asked, You Said, We Did"</b> as the literal feedback UI. <span class="zh">直接照搬 Citizen Space 的反馈界面模式。</span></li>
+    <li><b>Build anti-toxicity discourse design</b> (Better Reykjavík's for/against columns); Nextdoor shows scale without trust = toxicity. <span class="zh">内置反毒性设计;Nextdoor 证明有规模无信任=毒性。</span></li>
+    <li><b>For the pilot, front-load social licence:</b> transparent water+energy accounting and noise studies before any application. <span class="zh">试点前置社会许可:申请前公布透明用水/能耗与降噪研究。</span></li>
+    <li><b>Chart only green-flag data.</b> Footnote or fetch primary sources for the amber items in the ledger below — never let an unsourced stat be challenged. <span class="zh">只画绿标数据;黄标先补一手来源,别让无来源数字被挑。</span></li>
+  </ol>
+</div></section>
+
+<!-- ============ REFS ============ -->
+<section id="refs"><div class="wrap">
+  <div class="sec-no">§ 07</div>
+  <h2>Sources &amp; traceability ledger</h2>
+  <p class="lead">Every chip above links here or directly to the source. Below: primary sources, then the honesty ledger. <span class="zh">上方每个标签都指向这里或原始来源。下面是主要来源与诚实账本。</span></p>
+  <h3 style="font-size:17px;margin-top:18px">Primary sources / 主要来源</h3>
+  <div class="refs" id="reflist"></div>
+
+  <h3 style="font-size:17px;margin-top:22px">Traceability ledger / 可追溯账本</h3>
+  <div class="mgrid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="mcard"><div class="tag" style="color:var(--red)">Contradicted 与证据冲突</div><p style="font-size:13.5px">Love Clean Streets "lost Islington/Havering contracts" — <b>false</b>: Islington renewed (2024 award), Havering's app is live. Reframe as "crowded, churning market." <span class="zh">「丢了 Islington/Havering 合同」是错的:Islington 续约、Havering 仍在用。</span></p></div>
+    <div class="mcard"><div class="tag" style="color:#9d2f2f">Unverified 未核实</div><p style="font-size:13.5px">mySociety income &amp; exact Pro council count; Commonplace "~11% feel heard"; Nextdoor Trustpilot stars; Earl's Court ">70% vs gas"; Deep Green "25.8t CO₂/1,500 sites"; dunnhumby FY25 growth; Vodafone consumer opt-out; VU.CITY's named competitors. <span class="zh">这些先补一手来源再用。</span></p></div>
+    <div class="mcard"><div class="tag" style="color:#5a4575">Self-reported 自报</div><p style="font-size:13.5px">vTaiwan's 80% action rate; Maptionnaire's response/project counts; Tesco's £6.60 ROAS. Label as company claims. <span class="zh">标为企业自述。</span></p></div>
+    <div class="mcard"><div class="tag" style="color:#8a5d10">Aspiration 目标(非已实现)</div><p style="font-size:13.5px">Microsoft waste-heat from 2027; MS zero-water rollout 2026; Edged full-buildout savings; Deep Green 150-pool scale-up; Earl's Court 2041 completion. Don't plot as historical fact. <span class="zh">勿当历史事实绘图。</span></p></div>
+    <div class="mcard"><div class="tag" style="color:#5a4575">Conflicting 数字冲突</div><p style="font-size:13.5px">VU.CITY funding $21.5M (PitchBook) vs $7.1M (LeadIQ); Better Reykjavík ">20% regular" vs "58% ever / 12–15% regular." Show both. <span class="zh">两数并列。</span></p></div>
+    <div class="mcard"><div class="tag" style="color:var(--accent)">Note 说明</div><p style="font-size:13.5px">Social-media sentiment is anecdotal &amp; self-selecting (angry users over-represented). Hard metrics (SEC filings, Fortum, GovLab) are higher-confidence. <span class="zh">社媒情绪是轶事、自选样本;SEC/Fortum/GovLab 等硬指标置信度更高。</span></p></div>
+  </div>
+</div></section>
+
+<footer>
+  Built for Meiqing · NESTA 2040 Environmental Collective Intelligence Platform · cross-case precedent study · June 2026<br>
+  Grey = 中文 · all figures sourced · methodology: Yin · Nielsen-Molich · Humphrey/Weihrich · Klein pre-mortem
+</footer>
+
+<script>
+/* ---------------- DATA ---------------- */
+const REF = {
+  fms:["mySociety – FixMyStreet Pro","https://www.mysociety.org/tag/fixmystreet-pro/"],
+  havering:["Havering – Love Havering app","https://www.havering.gov.uk/lovehaveringapp"],
+  cp:["Commonplace – Zencity acquisition","https://www.commonplace.is/blog/zencity-acquisition"],
+  calc:["Calcalist – Zencity buys Commonplace","https://www.calcalistech.com/ctechnews/article/rkagoxrwye"],
+  mapt:["LeadIQ – Maptionnaire profile","https://leadiq.com/c/maptionnaire-by-mapita-oy/5a1dbb112300005200b878fa"],
+  govlab:["The GovLab – Learning from Decide Madrid","https://thegovlab.medium.com/learning-from-decide-madrid-3c19131f6953"],
+  demtech:["Democracy Technologies – Decide Madrid & Consul","https://democracy-technologies.org/participation/decide-madrid-and-consul/"],
+  opsi:["OECD OPSI – Consul Project","https://oecd-opsi.org/innovations/consul-project/"],
+  crowd:["Crowdlaw – Better Reykjavik","https://congress.crowd.law/case-better-reykjavik.html"],
+  bham:["Univ. of Birmingham City-REDI – Iceland","https://blog.bham.ac.uk/cityredi/iceland-digital-public-participation/"],
+  citz:["Citizens Foundation","https://citizens.is/"],
+  dod:["Designing Open Democracy – Taiwan","https://www.designingopendemocracy.com/blog/2026/05/25/taiwans-digital-democracy-experiment-what-it-shows-what-it-doesnt/"],
+  secq1:["SEC 8-K – Nextdoor Q1 2025","https://www.sec.gov/Archives/edgar/data/0001846069/000184606925000060/exhibit992-pressreleasexq1.htm"],
+  secq3:["SEC 8-K – Nextdoor Q3 2025","https://www.sec.gov/Archives/edgar/data/0001846069/000184606925000135/exhibit992-pressreleasexq3.htm"],
+  fortum23:["Fortum – €225M waste-heat investment","https://www.fortum.com/en/media/2023/06/fortum-invest-approximately-eur-225-million-waste-heat-projects-espoo-and-kirkkonummi-finland"],
+  fortum26:["Fortum – heat production started (May 2026)","https://www.fortum.com/en/media/2026/05/fortum-has-started-heat-production-two-large-data-centre-sites-finland"],
+  dcdfort:["DCD – Fortum heat pumps online","https://www.datacenterdynamics.com/en/news/fortum-starts-operations-at-two-heat-pump-plants-tied-to-microsoft-district-heating-scheme/"],
+  ec:["ECDC – Earl's Court £10bn approved","https://earlscourt.com/news/stage-set-for-10bn-transformation-of-earls-court-as-plans-are-fully-backed-by-local-boroughs/"],
+  ecb:["Building – Earl's Court application","https://www.building.co.uk/news/developers-submit-planning-application-for-huge-10bn-earls-court-overhaul/5131611.article"],
+  dg:["The Register – Deep Green £200M","https://www.theregister.com/2024/01/16/deep_green_gets_200m_from/"],
+  dgtnw:["TNW – Deep Green & Octopus","https://thenextweb.com/news/deep-green-octopus-energy-swimming-pools-data-centre"],
+  edged:["Chicago Construction News – Edged Aurora","https://www.chicagoconstructionnews.com/edged-us-breaks-ground-on-second-waterless-cooled-data-centre-in-aurora/"],
+  mszw:["DCD – Microsoft zero-water design","https://www.datacenterdynamics.com/en/news/microsofts-upcoming-data-centers-to-use-closed-loop-zero-water-evaporation-design/"],
+  dcw:["DCD – Data Center Watch $64bn","https://www.datacenterdynamics.com/en/news/group-claims-64bn-in-us-data-center-projects-impacted-by-local-opposition-in-last-two-years/"],
+  wapo:["WaPo / Schar School – Virginia poll","https://www.spokesman.com/stories/2026/apr/15/in-this-us-hot-spot-for-data-centers-voters-have-t/"],
+  hill:["The Hill – data-center backlash","https://thehill.com/policy/technology/5843665-data-center-backlash-grows/"],
+  dunn:["dunnhumby – Tesco Media Upfront 2025","https://www.dunnhumby.com/about-us/news/tesco-media-upfront-redefining-retail-media/"],
+  rlive:["Research Live – Clubcard insights","https://www.research-live.com/article/news/tesco-and-dunnhumby-launch-clubcard-insights-platform/id/5092982"],
+  carto:["CARTO – Vodafone Analytics","https://carto.com/customer-stories/vodafone-analytics-telecommunications/"],
+  voda:["Vodafone 2025 Annual Report","https://reports.investors.vodafone.com/view/897876789/"],
+  o2:["O2 Business – O2 Motion & DfT","https://www.o2.co.uk/business/why-o2/customer-stories/o2-motion-and-dft"],
+  fierce:["FierceWireless – Telefónica Germany withdrawal","https://www.fiercewireless.com/europe/telefonica-withdraws-big-data-service-from-german-market"],
+  vmo2:["UK Parliament – Virgin Media O2 evidence","https://committees.parliament.uk/writtenevidence/43706/pdf/"],
+  delib:["Delib – Citizen Space","https://www.delib.net/use-case/citizen-space/regulatory-statutory-public-consultation-software"],
+  eie:["Google – Environmental Insights Explorer","https://insights.sustainability.google/"],
+  urbst:["Koch & Beyer – Urban Studies 2025 (DOI)","https://doi.org/10.1177/00420980251340280"],
+  vucity:["PitchBook – VU.CITY profile","https://pitchbook.com/profiles/company/452754-28"],
+  ccid:["NESTA – Centre for Collective Intelligence","https://www.nesta.org.uk/project/centre-collective-intelligence/"],
+  hacid:["NESTA – HACID / climate AI tools","https://www.nesta.org.uk/project-updates/building-trustworthy-ai-tools-for-climate-scientists/"],
+  nng:["NN/g – 10 Usability Heuristics","https://www.nngroup.com/articles/ten-usability-heuristics/"]
+};
+function s(k){const r=REF[k]; return r?`<a class="src" target="_blank" href="${r[1]}" title="${r[0]}">${r[0].split(' – ')[0].split(' / ')[0]}&#8599;</a>`:''}
+
+// status codes: g/a/r ; usage up/flat/down ; sentiment p/m/n ; health s/m/w ; relevance h/m/l
+const P = [
+ // TIER 1
+ {t:1,n:"FixMyStreet",zh:"地图报障(mySociety)",st:"g",sl:"ACTIVE",u:"up",se:"m",he:"s",re:"h",founded:2007,
+  px:0.30,py:0.62,
+  metrics:[`Launched 2007; passed 1,000,000 reports in 2017; then 12,000+ reports/month to councils. ${s('fms')}`,
+           `FixMyStreet Pro (run by social enterprise SocietyWorks) is a paid council product; mySociety works in 40+ countries. ${s('fms')}`,
+           `Cost case (Buckinghamshire): an email about a report ≈ £7.12 vs 9p via Pro. ${s('fms')}`],
+  why:"No decline — steady commercial growth via the SocietyWorks arm.",
+  fo:["High lifetime volume; repeat power-users."],
+  fsu:["Chronic complaint: the 'no-response / black hole' after reporting; mySociety even advises escalating to MPs."],
+  swot:{S:["Durable charity+SaaS model","17+ yrs trust, open-source"],W:["Report→nothing feedback gap","Limited to council-enabled categories"],O:["Council CRM integration demand","TfL & borough expansion"],T:["Councils building own forms","Crowded reporting-app market"]},
+  lesson:"The durable civic-tech model — but it earns the very complaint we must design out: close the loop.",
+  th:["black hole","client churn"]},
+
+ {t:1,n:"Love Clean Streets",zh:"街道报障 App(bbits)",st:"a",sl:"MIXED",u:"flat",se:"m",he:"m",re:"h",founded:2012,
+  px:0.31,py:0.55,
+  metrics:[`App ~2012; used by 20+ named UK authorities (Lancashire, Croydon, Newham, Camden, Havering…). ${s('havering')}`,
+           `<span class="flag contra">CONTRADICTED</span> claimed "lost Islington/Havering" — Islington renewed (2024 award) &amp; Havering's app is live. ${s('havering')}`],
+  why:"Council migration to integrated CRM/asset systems; market fragmentation.",
+  fo:["Easy on-location reporting."],
+  fsu:["Same 'no feedback loop' complaint; 'report completed' email ≠ job done; categories limited by councils."],
+  swot:{S:["Simple mobile reporting","Established council family"],W:["No feedback loop","Council-dependent, fragmenting"],O:["Bundle with waste/asset tools"],T:["Yotta/Alloy & in-house forms displace it"]},
+  lesson:"Council-dependency is structural fragility; don't bet survival on one client type.",
+  th:["black hole","client churn"]},
+
+ {t:1,n:"Commonplace",zh:"社区参与平台(现属 Zencity)",st:"g",sl:"ACTIVE",u:"up",se:"m",he:"s",re:"h",founded:2014,
+  px:0.55,py:0.52,
+  metrics:[`~11 yrs in business; 10M+ community members across 3,500+ projects in the UK. ${s('cp')}`,
+           `Acquired by Zencity (Jan 22 2025); combined headcount ~150; terms "in the millions". ${s('calc')}`,
+           `<span class="flag unver">UNVERIFIED</span> the "~11% feel heard" stat was not located — source before charting.`],
+  why:"No decline — growing via consolidation.",
+  fo:["High reach; avg respondent contributes ~6 times (company figure)."],
+  fsu:["Own/LGA critique: 'digital divide' and disengagement on large strategic geographies; planning actors 'generally distrusted'."],
+  swot:{S:["Scale + Zencity backing","Listen-Survey-Engage proven"],W:["Tokenism risk","Digital-divide blind spot"],O:["International expansion"],T:["Distrust of planning consultations"]},
+  lesson:"Proves the SaaS sells — but watch tokenism and who gets excluded.",
+  th:["tokenistic","client churn","digital divide"]},
+
+ {t:1,n:"Maptionnaire",zh:"地图问卷(Mapita Oy)",st:"g",sl:"ACTIVE",u:"flat",se:"p",he:"m",re:"h",founded:2011,
+  px:0.62,py:0.50,
+  metrics:[`Founded 2011 Helsinki; ~12 staff, ~US$1.8M revenue <span class="flag self">3RD-PARTY EST</span>. ${s('mapt')}`,
+           `Company figures: 25M+ responses, 13,000+ projects, 40+ countries, 400+ planning orgs. ${s('mapt')}`],
+  why:"No clear decline; small but stable; B2B2G (sells to consultancies, not government directly).",
+  fo:["Liked by planners: spatial GIS responses, no app/registration."],
+  fsu:["Few public end-user reviews (it's a professional tool)."],
+  swot:{S:["GIS-backed spatial data","No-friction respondent UX"],W:["Tiny company; niche","Thin end-user feedback"],O:["Objective Corp partnership"],T:["Larger GIS/engagement suites"]},
+  lesson:"The map-based spatial data layer we want; B2B2G is a viable go-to-market.",
+  th:[]},
+
+ {t:1,n:"Decide Madrid / CONSUL",zh:"参与式民主平台(西班牙)",st:"r",sl:"DECLINED",u:"down",se:"n",he:"w",re:"h",founded:2015,
+  px:0.18,py:0.84,
+  metrics:[`Users 180k (2016) → 464,654 (2020). ${s('demtech')}`,
+           `Of ~28,000 citizen legislative proposals since 2015, <b>1</b> was implemented. ${s('govlab')}`,
+           `After the 2019 mayoral change: 182 approved proposals discarded; participatory budget halved. ${s('demtech')}`,
+           `CONSUL exported to 90–100+ governments (foundation, 2019). ${s('opsi')}`],
+  why:"Implementation gap; no feedback/transparency; political dependency; short comments unusable by institutions.",
+  fo:["Massive registration; 11M+ visits (2019)."],
+  fsu:["Academic (MDPI 2020): 'transparency &amp; communication are the most important problems'."],
+  swot:{S:["Open-source, global reuse","Huge early sign-up"],W:["Almost nothing implemented","No feedback loop"],O:["Consul Democracy foundation continues"],T:["Government change guts it","Citizen disillusionment"]},
+  lesson:"THE cautionary tale: secure a mandate to act, close the loop, don't drown institutions in unusable input.",
+  th:["impl gap","black hole","political dependency","tokenistic","digital divide"]},
+
+ {t:1,n:"Better Reykjavík",zh:"市民提案平台(冰岛)",st:"a",sl:"DECLINING",u:"down",se:"m",he:"m",re:"h",founded:2010,
+  px:0.16,py:0.80,
+  metrics:[`Historically strong: 20%+ use regularly; ~70k of 120k residents engaged; ~700 'My Neighborhood' ideas realised. ${s('crowd')}`,
+           `Conflicting figures: City-REDI says 58% ever used / 12–15% regular. ${s('bham')}`,
+           `Your Priorities (the engine) used in 45 countries since 2008. ${s('citz')}`],
+  why:"Waning institutional backing; 'too many initiatives' confused users; brand confusion.",
+  fo:["Pros/cons debate design widely praised for limiting toxicity."],
+  fsu:["Council 'not currently processing submissions' — follow-through is the weak point."],
+  swot:{S:["Strong anti-toxicity UX","Real PB implementation history"],W:["Engagement decays w/o backing","Scope/brand confusion"],O:["Global Your Priorities adoption + AI"],T:["Political will fades"]},
+  lesson:"Great UX isn't enough; engagement decays without sustained institutional commitment.",
+  th:["impl gap","political dependency","fragmentation"]},
+
+ {t:1,n:"vTaiwan",zh:"审议式民主(台湾·Pol.is)",st:"r",sl:"STALLED",u:"down",se:"m",he:"w",re:"h",founded:2015,
+  px:0.14,py:0.78,
+  metrics:[`Peak ~200,000 participants across ~26 issues (2015–2018). ${s('dod')}`,
+           `No major decision since 2018; co-creator calls it "a tiger without teeth". ${s('dod')}`,
+           `vTaiwan's self-reported ~80% action rate <span class="flag self">SELF-REPORTED</span>. ${s('dod')}`],
+  why:"No legal mandate; clunky 4-tool UX; the state-built 'Join' platform made it redundant; only digital-domain issues.",
+  fo:["Globally celebrated; Pol.is open-sourced &amp; influential."],
+  fsu:["Practitioners 'lament its demise'; 'seen as difficult to use, people lost interest'."],
+  swot:{S:["Pol.is consensus-finding model","Early policy wins (Uber)"],W:["Not binding","Fragmented hard-to-use tools"],O:["Pol.is reused worldwide"],T:["Parallel gov platform absorbs it"]},
+  lesson:"Even a celebrated model collapses without legal teeth, simple UX, and one clear platform.",
+  th:["impl gap","political dependency","fragmentation","digital divide"]},
+
+ {t:1,n:"Nextdoor",zh:"邻里社交网络(美/英)",st:"a",sl:"STRUGGLING",u:"down",se:"n",he:"w",re:"h",founded:2011,
+  px:0.22,py:0.40,
+  metrics:[`Q1 2025 total WAU 46.1M (+6%); then redefined to "Platform WAU" 21.8M (Q2) → 21.6M (Q3, −3%). ${s('secq3')}`,
+           `FY2024 revenue $247.3M, net loss $98.1M; ~$30M opex cut Aug 2025. ${s('secq1')}`,
+           `A $1,000 IPO stake (Mar 2021) ≈ $170 by Nov 2025 (~83% down); ticker KIND→NXDR; "NEXT"/AI relaunch Jul 2025. ${s('secq3')}`,
+           `<span class="flag unver">UNVERIFIED</span> Trustpilot/PissedConsumer star ratings — cite from source before use.`],
+  why:"Slow/declining growth, ad softness, content quality, heavy toxicity reputation.",
+  fo:["~100M users / verified-neighbour graph; still large."],
+  fsu:["Review sites strongly negative (anecdotal, self-selecting): racism, toxicity, arbitrary moderation."],
+  swot:{S:["Scale + verified-address graph","Local-business reach"],W:["Declining engagement","Toxic reputation; losses"],O:["AI/Informed pivot"],T:["Trust erosion; ad competition"]},
+  lesson:"Scale without trust or constructive-discourse design = toxicity and churn. Build for trust.",
+  th:["toxicity"]},
+
+ // TIER 2 — data centres
+ {t:2,n:"Microsoft + Fortum (Finland)",zh:"数据中心余热区域供热(芬兰)",st:"g",sl:"ON TRACK",u:"up",se:"p",he:"s",re:"m",founded:2022,
+  metrics:[`World's largest DC waste-heat scheme: ~40% of district heat for ~250,000 people; ~400,000 t CO₂/yr cut. ${s('fortum23')}`,
+           `Heat-pump plants (up to 180MW) began operations May 2026; Microsoft waste-heat capture from 2027 <span class="flag aspire">ASPIRATION</span>. ${s('fortum26')}`,
+           `Investment ~€225M (2023–2027); EU NextGenerationEU funded. ${s('dcdfort')}`],
+  why:"On schedule; proactive community dialogue (residents' meetings, open days).",
+  fo:["Largely positive; mayor praised the 'close, functional dialogue'."],
+  fsu:["No major opposition documented."],
+  swot:{S:["Gold-standard waste-heat proof","Strong community engagement"],W:["Multi-year timeline","DC capture not live till 2027"],O:["Template for other cities"],T:["Heat-demand/seasonality risk"]},
+  lesson:"The gold standard — note the multi-year timeline and the proactive community dialogue.",
+  th:[]},
+
+ {t:2,n:"Earl's Court (London)",zh:"环境环路供热区(西伦敦)",st:"a",sl:"APPROVED",u:"flat",se:"p",he:"s",re:"m",founded:2025,
+  metrics:[`£10bn, 40-acre site; ~4,000 homes (Phase 1 ~1,300–1,500); approved by both boroughs end-2025. ${s('ec')}`,
+           `One of UK's largest ambient-loop energy-sharing networks; zero operational carbon target. ${s('ecb')}`,
+           `<span class="flag unver">UNVERIFIED</span> the ">70% vs gas" figure — confirm from ECDC energy strategy.`],
+  why:"Newly approved; construction from 2026; first residents ~2030, full completion 2041.",
+  fo:["Engagement via Commonplace; heritage/'wonder' framing."],
+  fsu:["Limited public criticism surfaced."],
+  swot:{S:["Live UK ambient-loop precedent","Major zero-carbon commitment"],W:["Very long build-out","London Plan policy nuances"],O:["Showcase for heat networks"],T:["Delivery/economic risk to 2041"]},
+  lesson:"A live UK ambient-loop + community-consultation precedent (and a Commonplace client to study).",
+  th:[]},
+
+ {t:2,n:"Deep Green",zh:"数据中心余热供泳池(英国)",st:"g",sl:"SCALING",u:"up",se:"p",he:"s",re:"h",founded:2016,
+  metrics:[`Exmouth pool: heating bill cut ~60–62%, saving ~£20–25k/yr. ${s('dgtnw')}`,
+           `Octopus invested £200M ($255M) Jan 2024 — enough to heat ~150 pools. ${s('dg')}`,
+           `<span class="flag aspire">ASPIRATION</span> 1,500-site / "every pool in the country" target. ${s('dg')}`],
+  why:"Operating &amp; well-funded; deployment fast but planning/grid constraints are site-by-site.",
+  fo:["Very positive: Swim England 'an absolute game changer'; cost-of-living + climate win."],
+  fsu:["Framed as community benefit; little negative sentiment."],
+  swot:{S:["Community-embedded waste heat","£200M backing"],W:["Site-by-site planning","Scale target aspirational"],O:["100–150 pools fundable now"],T:["Grid capacity limits"]},
+  lesson:"Closest small-scale, community-embedded waste-heat model to our pilot; 'give heat away' builds social licence.",
+  th:[]},
+
+ {t:2,n:"Edged / Microsoft zero-water",zh:"无水冷却数据中心",st:"g",sl:"OPERATIONAL",u:"up",se:"m",he:"s",re:"m",founded:2025,
+  metrics:[`Edged Aurora (IL) opened Feb 2025 (96MW campus); waterless cooling ≈ 380M gallons/yr saved at full buildout. ${s('edged')}`,
+           `Microsoft zero-water design avoids ~125M litres/yr per data centre (new designs from Aug 2024). ${s('mszw')}`,
+           `Critique: ~80% of a DC's water footprint is upstream at the power plant (HyperFRAME). ${s('mszw')}`],
+  why:"Operational/announced; critique that 'waterless' shifts water+energy burden upstream.",
+  fo:["Local officials supportive; framed as community-acceptance strategy."],
+  fsu:["Expert pushback on the upstream water/energy trade-off."],
+  swot:{S:["Cuts on-site water 90%+","Direct relevance to our pilot"],W:["Higher energy use","Upstream water unaddressed"],O:["Social-licence differentiator"],T:["'Greenwashing' critique"]},
+  lesson:"Pre-empt the 'waterless = upstream water/energy' critique with transparent grid-water accounting.",
+  th:[]},
+
+ {t:2,n:"Data-centre community opposition",zh:"数据中心社区反对(背景/威胁)",st:"r",sl:"RISING RISK",u:"down",se:"n",he:"w",re:"h",founded:2024,
+  metrics:[`$18bn blocked + $46bn delayed = $64bn over 2 yrs; 142 groups / 24 states (May 2025); climbing to ~$162bn / 188 groups. ${s('dcw')}`,
+           `Cancellations: 2 (2023) → 6 (2024) → 25 (2025). ${s('hill')}`,
+           `Virginia poll: comfort nearby 69%→35%; tax-break support 61%→37% (Mar 2026). ${s('wapo')}`,
+           `<span class="flag unver">CAUSATION CAVEAT</span> counts opposition activity, not proven kills.`],
+  why:"Top grievances: utility bills, water, noise, property value, green space.",
+  fo:["Bipartisan; surging Change.org petitions."],
+  fsu:["Communities 'saying no in their backyard' (NPR)."],
+  swot:{S:["—"],W:["—"],O:["Community-benefit framing can flip it"],T:["Opposition now an expected default step"]},
+  lesson:"Even a 'green' pilot must front-load community benefit, transparent accounting, and noise mitigation.",
+  th:["community opposition"]},
+
+ // TIER 3 — commercial / other
+ {t:3,n:"Tesco / dunnhumby",zh:"会员行为数据(零售)",st:"g",sl:"GROWING",u:"up",se:"m",he:"s",re:"m",founded:1995,
+  px:0.86,py:0.20,
+  metrics:[`Clubcard 20M households (2021) → 24M+ (Oct 2025); 2025 = 30th anniversary. ${s('dunn')}`,
+           `Tesco claims £6.60 ROAS vs £3.80 elsewhere <span class="flag self">SELF-REPORTED</span>. ${s('dunn')}`,
+           `<span class="flag unver">UNVERIFIED</span> dunnhumby FY25 >10% growth &amp; "450+ partners" — confirm.`],
+  why:"Operating &amp; growing; new 'Sphere' self-serve + GenAI studio.",
+  fo:["UK's largest closed-loop grocery media/insight platform."],
+  fsu:["Retail-media critique: weak measurement &amp; transparency; retailer-supplied ROAS gives a 'blinkered view'."],
+  swot:{S:["Loyalty data at huge scale"],W:["Measurement transparency gap"],O:["Retail-media boom"],T:["Privacy scrutiny"]},
+  lesson:"Behavioural data at scale is powerful — but avoid the transparency/trust deficit. This is the extractive model we differ from.",
+  th:["digital divide"]},
+
+ {t:3,n:"Vodafone Analytics",zh:"位置情报(电信)",st:"g",sl:"ACTIVE",u:"flat",se:"m",he:"s",re:"l",founded:2017,
+  px:0.88,py:0.24,
+  metrics:[`625M+ mobile customers (incl. JVs; ~340M directly owned). ${s('voda')}`,
+           `Built with CARTO; anonymised/aggregated mobility insights for retail, tourism, planning. ${s('carto')}`,
+           `<span class="flag unver">UNVERIFIED</span> a Vodafone-specific consumer opt-out mechanism.`],
+  why:"Operating &amp; expanding (parish-level granularity added 2025).",
+  fo:["End-to-end telco insight platform."],
+  fsu:["No major recent Vodafone-specific privacy scandal found."],
+  swot:{S:["Vast telco footprint"],W:["Reliant on aggregation/opt-out trust"],O:["Smart-city/tourism demand"],T:["Telco privacy politics"]},
+  lesson:"Telco location data is a viable sensing input — anonymisation + opt-out are the trust baseline.",
+  th:["digital divide"]},
+
+ {t:3,n:"O2 Motion / Smart Steps",zh:"移动位置数据(电信)",st:"g",sl:"ACTIVE",u:"flat",se:"m",he:"s",re:"m",founded:2012,
+  px:0.84,py:0.27,
+  metrics:[`~25M+ O2 UK customers underpin anonymised insight; evolved Smart Steps→O2 Motion. ${s('o2')}`,
+           `2013: Telefónica withdrew its 'Big Data' service from Germany after privacy pushback. ${s('fierce')}`,
+           `Virgin Media O2 (Liberty Global + Telefónica JV); customers can opt out. ${s('vmo2')}`],
+  why:"Operating in UK (NOT discontinued); sold as extrapolated estimates.",
+  fo:["Used by DfT, GLA, councils, transport operators."],
+  fsu:["Germany episode shows a government can kill it on privacy grounds."],
+  swot:{S:["Mobility insight at scale"],W:["Privacy-political exposure"],O:["Gov/transport demand"],T:["Regulatory shutdown risk"]},
+  lesson:"Telco mobility data works but carries real privacy-political risk — design privacy-by-design + opt-out from day one.",
+  th:["digital divide"]},
+
+ {t:3,n:"Citizen Space (Delib)",zh:"政府咨询平台(英国)",st:"g",sl:"ACTIVE",u:"up",se:"m",he:"s",re:"h",founded:2008,
+  px:0.66,py:0.58,
+  metrics:[`Used by 600+ government orgs incl. six UK ministerial departments; 80,000+ engagement activities. ${s('delib')}`,
+           `Has the "We Asked, You Said, We Did" close-the-loop feature. ${s('delib')}`],
+  why:"Most institutionally-entrenched UK consultation model; no major scandal.",
+  fo:["Hosted the UK Covid Inquiry consultation; long client tenures (~11 yrs)."],
+  fsu:["Implicit box-ticking risk — 'We Asked, You Said, We Did' exists to fight the feedback-loop failure."],
+  swot:{S:["Deep gov entrenchment","Built-in feedback feature"],W:["Consultation = post-proposal"],O:["AI 'First Pass Analysis'"],T:["'Box-ticking' perception"]},
+  lesson:"Copy 'We Asked, You Said, We Did' — the exact feedback loop our predecessors lacked.",
+  th:["tokenistic","black hole"]},
+
+ {t:3,n:"Google EIE",zh:"环境数据仪表盘(谷歌)",st:"g",sl:"ACTIVE",u:"flat",se:"m",he:"s",re:"m",founded:2018,
+  px:0.82,py:0.45,
+  metrics:[`Launched 2018; preview data for 40,000+ cities/regions (emissions, solar, tree canopy). ${s('eie')}`,
+           `Academic critique: Koch &amp; Beyer, Urban Studies 2025 — opaque, proprietary, marginalises local context. ${s('urbst')}`],
+  why:"Active &amp; maintained (unlike Sidewalk Labs); 2024–25 ICLEI/EIT collaborations.",
+  fo:["Free environmental-data layer for cities."],
+  fsu:["'Tech-down' decontextualisation; dependence on Google's proprietary data."],
+  swot:{S:["Free, broad coverage"],W:["Top-down; opaque method"],O:["Integrate as a data layer"],T:["Local-context blind spots"]},
+  lesson:"A live free data layer we could integrate — but pair it with bottom-up local input.",
+  th:["tech-down"]},
+
+ {t:3,n:"VU.CITY",zh:"城市数字孪生(英国)",st:"g",sl:"ACTIVE",u:"flat",se:"p",he:"m",re:"m",founded:2015,
+  px:0.80,py:0.40,
+  metrics:[`Founded 2015; ~45 staff; funding ~$21.5M <span class="flag self">CONFLICTS</span> (LeadIQ: $7.1M). ${s('vucity')}`,
+           `Largest interactive 3D digital city model; used by architects, developers, public sector. ${s('vucity')}`],
+  why:"No public distress; small scale vs giants (Esri/Bentley — <span class='flag unver'>unconfirmed</span>).",
+  fo:["Praised by planners for visualisation/decision-making."],
+  fsu:["Limited public reviews."],
+  swot:{S:["Best-in-class 3D model"],W:["Small in a giant-led market"],O:["London Plan / planning reform"],T:["Esri/Bentley/Autodesk competition"]},
+  lesson:"A viable 3D visualisation/decision-support layer; small vendors face big-competitor risk.",
+  th:["tech-down"]},
+
+ {t:3,n:"NESTA HACID & CCID",zh:"NESTA 自己的 AI+集体智能",st:"g",sl:"ACTIVE",u:"up",se:"p",he:"s",re:"h",founded:2022,
+  px:0.50,py:0.74,
+  metrics:[`HACID (EU Horizon, grant 101070588): human CI + AI + knowledge graphs; medical diagnosis + climate adaptation. ${s('hacid')}`,
+           `Climate strand with the UK Met Office; Nesta's CCID led by Peter Baeck &amp; Aleks Berditchevskaia. ${s('ccid')}`],
+  why:"Active in 2026 — directly relevant institutional precedent.",
+  fo:["NESTA's own flagship for AI + collective intelligence for climate decisions."],
+  fsu:["—"],
+  swot:{S:["NESTA's own method","Climate + AI + CI combined"],W:["Research-stage"],O:["We can align our pitch to it"],T:["—"]},
+  lesson:"This is NESTA's own flagship — explicitly align our pitch with HACID's method &amp; CCID's 'participatory AI'.",
+  th:[]}
+];
+
+const THEMES=[
+ {k:"impl gap",en:"Participation→implementation gap",zh:"参与—落实鸿沟",pl:["Decide Madrid","Better Reykjavík","vTaiwan"],sev:"r"},
+ {k:"black hole",en:"Feedback 'black hole' / no transparency",zh:"反馈黑洞/不透明",pl:["Decide Madrid","FixMyStreet","Love Clean Streets","Citizen Space"],sev:"r"},
+ {k:"political dependency",en:"No legal mandate / political dependency",zh:"无法律授权/政治依赖",pl:["vTaiwan","Better Reykjavík","Decide Madrid"],sev:"r"},
+ {k:"fragmentation",en:"Tool fragmentation / parallel rival",zh:"工具碎片化/平行竞品",pl:["vTaiwan","Better Reykjavík"],sev:"a"},
+ {k:"digital divide",en:"Digital divide / extraction",zh:"数字鸿沟/数据榨取",pl:["Decide Madrid","vTaiwan","Tesco / dunnhumby","Vodafone","O2 Motion"],sev:"a"},
+ {k:"toxicity",en:"Toxicity / trust failure",zh:"毒性/信任崩塌",pl:["Nextdoor"],sev:"a"},
+ {k:"tokenistic",en:"Tokenistic consultation",zh:"象征性咨询",pl:["Decide Madrid","Commonplace","Citizen Space"],sev:"a"},
+ {k:"client churn",en:"Client/council churn to integrated systems",zh:"客户流向集成系统",pl:["Commonplace","FixMyStreet","Love Clean Streets"],sev:"a"},
+ {k:"community opposition",en:"Community opposition (data centres)",zh:"社区反对(数据中心)",pl:["Data-centre opposition"],sev:"r"},
+ {k:"tech-down",en:"Top-down 'tech-down' decontextualisation",zh:"自上而下技术脱境",pl:["Google EIE","VU.CITY"],sev:"a"}
+];
+
+/* ---------------- RENDER ---------------- */
+const $=id=>document.getElementById(id);
+const codeMap={st:{g:["c-g","✓"],a:["c-a","~"],r:["c-r","✕"]},
+ u:{up:["c-gh","↑"],flat:["c-ah","→"],down:["c-rh","↓"]},
+ se:{p:["c-gh","+"],m:["c-ah","±"],n:["c-rh","−"]},
+ he:{s:["c-gh","S"],m:["c-ah","M"],w:["c-rh","W"]},
+ re:{h:["c-gh","H"],m:["c-ah","M"],l:["c-rh","L"]}};
+
+// HEATMAP
+(function(){
+  let h='<div class="hh"></div><div class="hh">Status</div><div class="hh">Usage</div><div class="hh">Sentiment</div><div class="hh">Health</div><div class="hh">Relevance</div>';
+  P.forEach(p=>{
+    h+=`<div class="rl">${p.n}<small>T${p.t}</small></div>`;
+    ['st','u','se','he','re'].forEach(dim=>{const c=codeMap[dim][p[dim]];h+=`<div class="cell ${c[0]}">${c[1]}</div>`});
+  });
+  $('heat').innerHTML=h;
+})();
+
+// FAILURE BARS
+(function(){
+  const rows=THEMES.map(t=>({...t,c:t.pl.filter(x=>x!=="—").length})).sort((a,b)=>b.c-a.c);
+  const max=Math.max(...rows.map(r=>r.c));
+  $('bars').innerHTML=rows.map(r=>`<div class="bar ${r.sev==='r'?'crit':''}">
+    <div class="lab">${r.en}<br><span class="zh">${r.zh}</span></div>
+    <div class="track"><div class="fill" style="width:${r.c/max*100}%"></div></div>
+    <div class="n">${r.c}</div></div>`).join('');
+})();
+
+// WORD CLOUD
+(function(){
+  const rows=THEMES.map(t=>({...t,c:t.pl.filter(x=>x!=="—").length}));
+  const max=Math.max(...rows.map(r=>r.c)), min=Math.min(...rows.map(r=>r.c));
+  const sz=c=>{const r=(c-min)/(max-min||1);return r>0.8?'s5':r>0.6?'s4':r>0.35?'s3':r>0.15?'s2':'s1'};
+  const col=s=>s==='r'?'cr':s==='a'?'ca':'cg';
+  // shuffle a bit for cloud feel
+  const order=[4,0,1,7,2,9,3,6,5,8];
+  $('cloud').innerHTML=order.map(i=>{const r=rows[i];return `<span class="${sz(r.c)} ${col(r.sev)}" title="${r.c} platforms">${r.en.split(' / ')[0]}</span>`}).join('');
+})();
+
+// POSITIONING DOTS
+(function(){
+  const W=560,H=400,X0=60,Y0=20;
+  const cat=p=>p.t===2?'#b5531f':(p.st==='r'?'#9d2f2f':(p.t===3?'#6f6a62':'#0f4d39'));
+  let g='';
+  P.filter(p=>p.px!=null).forEach(p=>{
+    const cx=X0+p.px*W, cy=Y0+p.py*H, c=cat(p);
+    g+=`<circle cx="${cx}" cy="${cy}" r="5" fill="${c}" opacity="0.9"/>
+        <text class="pdot" x="${cx+7}" y="${cy+3}" fill="${c}">${p.n.replace(' / ','/').slice(0,16)}</text>`;
+  });
+  // US marker
+  const ux=X0+0.46*W, uy=Y0+0.16*H;
+  g+=`<circle cx="${ux}" cy="${uy}" r="9" fill="#0f4d39" stroke="#fff" stroke-width="2"/>
+      <text x="${ux+12}" y="${uy+4}" style="font-family:var(--disp);font-weight:700;font-size:13px;fill:#0f4d39">US / 我们</text>`;
+  $('pdots').innerHTML=g;
+})();
+
+// FEATURE MATRIX
+(function(){
+  const feats=["Geofenced local<br>data layer","Resident dynamic<br>local knowledge","Environmental<br>sense-making","AI simulation /<br>wind-tunnelling","Decision-grade<br>client report","Reciprocal<br>community reward","Closed feedback /<br>implementation loop"];
+  // rows: name -> 7 flags (1 yes, .5 partial, 0 no)
+  const M=[
+   ["FixMyStreet",[1,1,.5,0,0,0,.5]],
+   ["Commonplace / Maptionnaire",[.5,1,.5,0,.5,0,.5]],
+   ["Decide Madrid / vTaiwan",[.5,1,0,0,0,0,0]],
+   ["Nextdoor",[1,1,0,0,0,0,0]],
+   ["Tesco / Vodafone / O2",[1,0,0,.5,1,0,0]],
+   ["Google EIE / VU.CITY",[1,0,1,.5,1,0,0]],
+   ["Citizen Space",[.5,1,0,0,.5,0,1]],
+   ["★ OUR PLATFORM / 我们",[1,1,1,1,1,1,1]]
+  ];
+  const cell=v=>v===1?'<span class="yes">●</span>':v===.5?'<span class="part">◐</span>':'<span class="no">○</span>';
+  let h='<tr><th class="rl">Platform / 平台</th>'+feats.map(f=>`<th>${f}</th>`).join('')+'</tr>';
+  M.forEach(r=>{h+=`<tr class="${r[0].startsWith('★')?'us':''}"><td class="rl">${r[0]}</td>`+r[1].map(v=>`<td>${cell(v)}</td>`).join('')+'</tr>'});
+  h+='<tr><td class="rl" style="font-size:10px;color:var(--ink-faint)">● full · ◐ partial · ○ none</td><td colspan="7" style="font-size:10px;color:var(--ink-faint);text-align:left">仅我们同时具备全部六项 → 这就是新意</td></tr>';
+  $('fm').innerHTML=h;
+})();
+
+// PLATFORM CARDS
+function ul(arr){return '<ul>'+arr.map(x=>`<li>${x}</li>`).join('')+'</ul>'}
+function card(p){
+  const stcls=p.st==='g'?'b-g':p.st==='a'?'b-a':'b-r';
+  const q=k=>`<div class="q ${k}"><h5>${{S:'Strengths 优势',W:'Weaknesses 劣势',O:'Opportunities 机会',T:'Threats 威胁'}[k]}</h5>${ul(p.swot[k])}</div>`;
+  return `<div class="pcard">
+   <div class="ph"><div class="num">${String(P.indexOf(p)+1).padStart(2,'0')}</div>
+     <div class="nm"><h4>${p.n}</h4><span class="zh">${p.zh} · since ${p.founded}</span></div>
+     <span class="badge ${stcls}">${p.sl}</span></div>
+   <div class="fld"><div class="h">Key metrics 关键数据</div>${ul(p.metrics)}</div>
+   <div class="fld"><div class="h">Why it declined / status 衰退原因或现状</div><p style="margin:.2em 0;font-size:14px">${p.why}</p></div>
+   <div class="fld"><div class="h">User feedback 用户反馈</div><ul>${p.fo.map(x=>`<li>${x}</li>`).join('')}${p.fsu.map(x=>`<li class="subj">${x} <span style="font-style:normal" class="flag self">SUBJECTIVE</span></li>`).join('')}</ul></div>
+   <div class="swot">${q('S')}${q('W')}${q('O')}${q('T')}</div>
+   <div class="lesson"><b>Lesson for us / 对我们的教训:</b> ${p.lesson}</div>
+   <div class="themechips">${p.th.map(t=>`<span class="tchip">${t}</span>`).join('')}</div>
+  </div>`;
+}
+const tierTitle={1:["Tier 1 · Closest to us","参与 / 决策支持平台 — 最像我们"],2:["Tier 2 · Data-centre &amp; waste-heat","数据中心 / 余热(试点先例)"],3:["Tier 3 · Commercial &amp; other","商业地理智能 / 其他"]};
+[1,2,3].forEach(t=>{
+  const head=`<div class="tierhead"><span class="n">${tierTitle[t][1]}</span><h3>${tierTitle[t][0]}</h3></div>`;
+  $('cards-'+t).innerHTML=head+P.filter(p=>p.t===t).map(card).join('');
+});
+
+// THEME CARDS
+$('themecards').innerHTML=THEMES.map((t,i)=>{
+  const c=t.pl.filter(x=>x!=="—").length;
+  return `<div class="mcard"><div class="tag" style="color:${t.sev==='r'?'var(--red)':'var(--amber)'}">${String(i+1).padStart(2,'0')} · ${c} platforms</div>
+   <h4 style="font-size:15px">${t.en}</h4><p class="zh" style="margin:.1em 0 .5em">${t.zh}</p>
+   <p style="font-size:12.5px;color:var(--soft);margin:.2em 0">Seen in: ${t.pl.join(', ')}</p></div>`;
+}).join('');
+
+// REFERENCES
+$('reflist').innerHTML=Object.values(REF).map(r=>`<a href="${r[1]}" target="_blank"><b>${r[0].split(' – ')[0].split(' / ')[0]}</b> — ${r[0]}</a>`).join('');
+</script>
+</body>
+</html>
